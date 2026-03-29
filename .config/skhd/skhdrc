@@ -1,0 +1,65 @@
+# skhd configuration for fast app switching
+# Save this as ~/.config/skhd/skhdrc
+
+# App switching with alt + number keys
+# cmd - 1 : osascript -e 'tell application "Google Chrome" to activate' -e 'tell application "System Events" to tell process "Google Chrome" to keystroke "`" using {command down}'
+# cmd - 1 : osascript -e 'tell application "System Events" to set isChrome to (name of first process whose frontmost is true) is "Google Chrome"' -e 'if isChrome then tell application "System Events" to keystroke "`" using {command down} else tell application "Google Chrome" to activate'
+# cmd - 1 : ~/.config/skhd/chrome_smart.sh
+alt - 1 : open -a "Arc"
+alt - 2 : open -a "Visual Studio Code"
+alt - 3 : open -a "iTerm"
+alt - 4 : open -a "Claude"
+alt - 5 : open -a "Notion"
+alt - 6 : open -a "Bitwarden"
+alt - 7 : open -a "Visual Studio Code"
+alt - 8 : open -a "Spotify"
+alt - 9 : open -a "ChatGPT"
+
+
+# Alternative: Use cmd + shift + letter for app switching
+# cmd + shift - c : open -a "Google Chrome"
+# cmd + shift - e : open -a "Cursor"
+# cmd + shift - t : open -a "Terminal"
+# cmd + shift - w : open -a "WhatsApp"
+# cmd + shift - l : open -a "Claude"
+
+# Window management shortcuts
+alt - h : yabai -m window --focus west
+alt - j : yabai -m window --focus south
+alt - k : yabai -m window --focus north
+alt - l : yabai -m window --focus east
+
+# Quick window actions
+# rotate layout clockwise
+shift + alt - r : yabai -m space --rotate 270
+
+# flip along y-axis
+shift + alt - y : yabai -m space --mirror y-axis
+
+# flip along x-axis
+shift + alt - x : yabai -m space --mirror x-axis
+
+# toggle window float
+shift + alt - t : yabai -m window --toggle float --grid 4:4:1:1:2:2
+cmd + shift - m : yabai -m window --minimize
+shift + alt - m : yabai -m window --toggle zoom-fullscreen
+
+# toggle split direction (horizontal <-> vertical)
+shift + alt - e : yabai -m window --toggle split
+
+# move window and split
+ctrl + alt - j : yabai -m window --warp south
+ctrl + alt - k : yabai -m window --warp north
+ctrl + alt - h : yabai -m window --warp west
+ctrl + alt - l : yabai -m window --warp east
+
+# move window to display left and right
+shift + alt - s : yabai -m window --display west; yabai -m display --focus west;
+shift + alt - g : yabai -m window --display east; yabai -m display --focus east;
+
+#change focus between external displays (left and right)
+alt - s: yabai -m display --focus west
+alt - g: yabai -m display --focus east
+
+# Restart yabai and skhd
+cmd + shift - r : yabai --restart-service && brew services restart skhd
